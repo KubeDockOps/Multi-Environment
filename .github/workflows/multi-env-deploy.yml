@@ -24,10 +24,11 @@ jobs:
         run: |
           ENV="${{ github.event.inputs.environment }}"
           echo "Deploying application to environment: $ENV"
+
           if [ "$ENV" = "dev" ]; then
             echo "Running development deployment steps..."
           elif [ "$ENV" = "staging" ]; then
             echo "Running staging verification and deployment..."
           elif [ "$ENV" = "prod" ]; then
             echo "Running production deployment with strict checks..."
-          verification
+          fi
